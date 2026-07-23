@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Em Breve | DevClub</title>
+    <!-- Importando as mesmas fontes do projeto -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050505;
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --accent-1: #0070f3;
+            --accent-2: #7928ca;
+            --accent-green: #39ff14;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --font-sans: 'Inter', sans-serif;
+            --font-display: 'Space Grotesk', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 2rem 1rem;
+        }
+
+        /* Fundo com grid e gradientes idênticos ao site */
+        .background {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -1;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 0%, #111, #000);
+        }
+
+        .grid {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background-image:
+                linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            transform: perspective(500px) rotateX(60deg) translateY(0);
+        }
+
+        .gradient {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.4;
+        }
+
+        .gradient.one {
+            width: 500px;
+            height: 500px;
+            background: var(--accent-2);
+            top: -10%;
+            left: -10%;
+        }
+
+        .gradient.two {
+            width: 400px;
+            height: 400px;
+            background: var(--accent-1);
+            bottom: -10%;
+            right: -10%;
+        }
+
+        /* Container Principal com Efeito Glassmorphism */
+        .coming-soon-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 28px;
+            padding: 3.5rem 3rem;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(57, 255, 20, 0.05);
+            animation: fadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: rgba(57, 255, 20, 0.05);
+            border: 1px solid rgba(57, 255, 20, 0.2);
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent-green);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-size: 2.3rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #ffffff, #a1a1aa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn-voltar {
+            display: inline-block;
+            background-color: var(--accent-green);
+            color: #4b0082;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(57, 255, 20, 0.2);
+        }
+
+        .btn-voltar:hover {
+            filter: brightness(1.15);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(57, 255, 20, 0.4);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fundo estilizado idêntico ao site principal -->
+    <div class="background">
+        <div class="grid"></div>
+        <div class="gradient one"></div>
+        <div class="gradient two"></div>
+    </div>
+
+    <!-- Caixa Central -->
+    <div class="coming-soon-card">
+        <span class="tag" id="soon-tag">Em Construção</span>
+        <h1 id="soon-title">Novidades por vir</h1>
+        <p id="soon-text">Estamos trabalhando duro nos bastidores para trazer esta página até você muito em breve. Fique ligado!</p>
+        <a href="index.html" class="btn-voltar" id="btn-voltar">Voltar ao Início</a>
+    </div>
+
+    <script>
+        // Volta pra onde a pessoa estava (o card/seção exata), em vez de
+        // sempre mandar pro topo da home. Se não houver histórico (a
+        // pessoa abriu essa página direto, sem vir do site), cai no
+        // link normal pro index.html.
+        document.getElementById('btn-voltar').addEventListener('click', function (e) {
+            if (window.history.length > 1) {
+                e.preventDefault();
+                window.history.back();
+            }
+        });
+    </script>
+
+    <script>
+        // Personaliza o título/texto conforme de onde a pessoa veio, sem
+        // precisar de uma página HTML separada para cada trilha/documento.
+        // Uso: em-breve.html?trilha=Front-end  ou  em-breve.html?doc=Termos%20de%20Uso
+        (function () {
+            const params = new URLSearchParams(window.location.search);
+            const trilha = params.get('trilha');
+            const doc = params.get('doc');
+            const titleEl = document.getElementById('soon-title');
+            const textEl = document.getElementById('soon-text');
+
+            if (trilha) {
+                document.title = `Trilha de ${trilha} em breve | DevClub`;
+                titleEl.textContent = `Trilha de ${trilha} chegando em breve`;
+                textEl.textContent = `Estamos com os últimos detalhes da trilha de ${trilha}. Em poucos dias você já vai poder conhecer o conteúdo completo por aqui.`;
+            } else if (doc) {
+                document.title = `${doc} em breve | DevClub`;
+                titleEl.textContent = doc;
+                textEl.textContent = `Estamos finalizando o documento de "${doc}". Ele estará disponível nesta página em breve.`;
+            }
+        })();
+    </script>
+
+</body>
+</html>
